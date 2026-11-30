@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Khadija's Adventure ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<!--
+  ============ ASSET REPLACEMENT GUIDE ============
+  All images and sounds live in the "assets" folder next to this file.
+  Replace a file with your own using the SAME file name:
+    assets/player.png     -> Khadija (main runner, transparent PNG)
+    assets/companion.png  -> Shayan (appears in gift celebrations)
+    assets/gift.png       -> gift box (optional; a drawn gift is used if missing)
+    assets/background.png -> background picture (optional; drawn scenery if missing)
+    assets/gift.mp3       -> gift collection sound (optional; a soft chime if missing)
+  Paths can also be changed in script.js at the top (const ASSETS).
+  =================================================
+-->
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="pill"><span class="lbl">Distance</span><span id="dist">0 m</span></div>
+  <div class="pill"><span class="lbl">Next gift</span><span id="next">100 m</span></div>
+  <div class="pill"><span class="lbl">Gifts</span><span id="gifts">🎁 0</span></div>
+  <div class="pill"><span class="lbl">Coins</span><span id="coins">🪙 0</span></div>
+  <div class="btns">
+    <button id="soundBtn" class="icon" aria-label="Toggle sound">🔊</button>
+    <button id="pauseBtn" class="icon" aria-label="Pause">⏸</button>
+    <button id="restartBtn" class="icon" aria-label="Restart">↻</button>
+  </div>
+</div>
+
+<div id="banner" class="banner hidden">Shayan, Collect Your Gift! 🎁</div>
+
+<div id="startScreen" class="screen">
+  <div class="card">
+    <div class="portraits"><img src="assets/player.png" alt="Khadija" /><span class="beat">❤️</span><img src="assets/companion.png" alt="Shayan" /></div>
+    <h1>Khadija's Adventure ❤️</h1>
+    <p>Run, jump over obstacles and collect a gift every 100 meters!</p>
+    <button id="playBtn" class="big">Play</button>
+    <p class="keys">↑ / W / Space = jump (press twice for double jump) · ↓ / S = slide · ← → / A D = move<br/>On phones: tap = jump, swipe down = slide</p>
+  </div>
+</div>
+
+<div id="pauseScreen" class="screen hidden">
+  <div class="card"><h2>Paused</h2><button id="resumeBtn" class="big">Resume</button></div>
+</div>
+
+<div id="overScreen" class="screen hidden">
+  <div class="card">
+    <h2>Oh no! 💔</h2>
+    <p id="overText"></p>
+    <button id="againBtn" class="big">Play again</button>
+  </div>
+</div>
+
+<audio id="giftSound" src="assets/gift.mp3" preload="auto"></audio>
+<script src="script.js"></script>
+</body>
+</html>
